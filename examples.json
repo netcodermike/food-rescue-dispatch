@@ -58,6 +58,69 @@
         ],
         "unassigned": 10
       }
+    ],
+    [
+      "Count eligible space after a partial load",
+      {
+        "portions": 10,
+        "cold": true,
+        "radiusKm": 8,
+        "partners": [
+          {
+            "id": "pantry",
+            "distanceKm": 2,
+            "capacity": 35,
+            "refrigeration": true
+          },
+          {
+            "id": "school",
+            "distanceKm": 1,
+            "capacity": 100,
+            "refrigeration": false
+          },
+          {
+            "id": "shelter",
+            "distanceKm": 4,
+            "capacity": 20,
+            "refrigeration": true
+          },
+          {
+            "id": "county",
+            "distanceKm": 12,
+            "capacity": 90,
+            "refrigeration": true
+          }
+        ]
+      },
+      200,
+      {
+        "sparePortions": "45",
+        "unassigned": 0
+      }
+    ],
+    [
+      "Prevent duplicate partner capacity",
+      {
+        "portions": 65,
+        "cold": true,
+        "radiusKm": 8,
+        "partners": [
+          {
+            "id": "pantry",
+            "distanceKm": 2,
+            "capacity": 35,
+            "refrigeration": true
+          },
+          {
+            "id": " pantry ",
+            "distanceKm": 2,
+            "capacity": 35,
+            "refrigeration": true
+          }
+        ]
+      },
+      400,
+      {}
     ]
   ]
 }

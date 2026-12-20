@@ -9,5 +9,6 @@ export async function operation({ portions, cold, radiusKm, partners }, eligibil
     unassigned -= count
     if (!unassigned) break
   }
-  return { assignments, unassigned }
+  const unusedCapacity = sites.reduce((sum, site) => sum + BigInt(site.capacity), 0n) - BigInt(portions - unassigned)
+  return { sparePortions: unusedCapacity.toString(), assignments, unassigned }
 }

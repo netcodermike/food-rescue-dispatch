@@ -12,10 +12,10 @@ def operation(data, _):
     sites, seen = [], set()
     for partner in partners:
         site, distance, capacity, refrigerated = (partner[key] for key in ("id", "distanceKm", "capacity", "refrigeration"))
-        if (not isinstance(site, str) or not site.strip() or site in seen or not nonnegative(distance)
+        if (not isinstance(site, str) or not site.strip() or site.strip() in seen or not nonnegative(distance)
                 or type(capacity) is not int or not 0 <= capacity <= 2**53 - 1 or type(refrigerated) is not bool):
             raise ValueError("Invalid partner data or duplicate ID")
-        seen.add(site)
+        seen.add(site.strip())
         if distance <= radius and (not cold or refrigerated):
             sites.append({"id": site, "distanceKm": distance, "capacity": capacity})
     return {"sites": sorted(sites, key=lambda item: (item["distanceKm"], item["id"]))}

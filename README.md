@@ -102,3 +102,7 @@ The response includes these fields.
 ## Scope
 
 This is a local portfolio project using synthetic data. The APIs are intended for loopback and the private Compose network. A public deployment would need authentication, rate limits, and production observability.
+
+## Report details
+
+The sparePortions field reports unused eligible capacity as a decimal string so large totals remain exact. Partner IDs must be unique after trimming.
